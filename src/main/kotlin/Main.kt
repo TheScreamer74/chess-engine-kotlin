@@ -1,40 +1,61 @@
 package com.thomashuyghues
 
 import com.thomashuyghues.data.Board
+import com.thomashuyghues.data.Move
+import com.thomashuyghues.data.Square
+import com.thomashuyghues.data.availableMovesFlat
+import com.thomashuyghues.data.file
 import com.thomashuyghues.data.printBoard
+import com.thomashuyghues.data.rank
+import kotlin.system.measureNanoTime
+
 
 fun main() {
     val board = Board
     board.resetBoard()
-    board.printBoard()
 
-    while(true) {
-        print("Enter move (e.g. e2 e4) or 'exit': ")
-        val input = readLine() ?: break
+    while (true) {
+        board.printBoard()
+
+        lateinit var moves: List<Move>
+
+        val timeNs = measureNanoTime {
+            moves = board.availableMovesFlat()
+        }
+
+        println("Generated ${moves.size} moves in ${timeNs / 1_000_000.0} ms")
+
+        if (moves.isEmpty()) {
+            println("No available moves. Game over.")
+            break
+        }
+
+        println("\nAvailable moves:")
+        moves.printSelectable()
+
+        print("\nSelect move (number) or 'exit': ")
+        val input = readlnOrNull() ?: break
         if (input.lowercase() == "exit") break
 
-        val parts = input.split(" ")
-        if (parts.size != 2) {
-            println("Invalid input, try again.")
+        val choice = input.toIntOrNull()
+        if (choice == null || choice !in 1..moves.size) {
+            println("Invalid choice, try again.\n")
             continue
         }
 
-        val from = algebraicToIndex(parts[0])
-        val to = algebraicToIndex(parts[1])
-
-        val piece = board.board[from]
-        if (piece == null) {
-            println("No piece at ${parts[0]}")
-            continue
-        }
-
-        board.move(piece, to)
-        board.printBoard()
+        val move = moves[choice - 1]
+        board.move(move.from, move.to)
     }
 }
 
-fun algebraicToIndex(square: String): Int {
-    val file = square[0].lowercaseChar() - 'a'
-    val rank = square[1] - '1'
-    return rank * 8 + file
+fun List<Move>.printSelectable() {
+    forEachIndexed { index, move ->
+        println("${index + 1}. ${move.from.toChess()} -> ${move.to.toChess()}")
+    }
+}
+
+fun Square.toChess(): String {
+    val fileChar = 'a' + file()
+    val rankChar = '1' + rank()
+    return "$fileChar$rankChar"
 }

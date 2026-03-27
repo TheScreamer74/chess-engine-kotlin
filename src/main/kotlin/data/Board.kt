@@ -56,6 +56,24 @@ enum class Square(val index: Int) {
     }
 }
 
+data class Move(val from: Square, val to: Square)
+
+fun Board.availableMovesFlat(): List<Move> {
+    val moves = mutableListOf<Move>()
+
+    board.forEachIndexed { index, piece ->
+        if (piece != null) {
+            val from = Square.entries[index]
+
+            piece.possibleMoves(from, this).forEach { to ->
+                moves.add(Move(from, to))
+            }
+        }
+    }
+
+    return moves
+}
+
 fun Board.printBoard() {
     for (rank in 7 downTo 0) {
         for (file in 0..7) {

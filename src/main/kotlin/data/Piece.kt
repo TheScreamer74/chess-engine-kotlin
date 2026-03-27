@@ -35,11 +35,11 @@ data class Piece(
     fun symbol(): String {
         val prefix = if (color == Color.WHITE) "W" else "B"
         val typeSymbol = when (type) {
-            PieceType.KING -> "K"
+            PieceType.KING -> "Ki"
             PieceType.QUEEN -> "Q"
             PieceType.ROOK -> "R"
             PieceType.BISHOP -> "B"
-            PieceType.KNIGHT -> "N"
+            PieceType.KNIGHT -> "Kn"
             PieceType.PAWN -> "P"
         }
         return "$typeSymbol$prefix"
