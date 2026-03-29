@@ -1,13 +1,4 @@
-package com.thomashuyghues.data.moves
-
-import com.thomashuyghues.data.Board
-import com.thomashuyghues.data.Color
-import com.thomashuyghues.data.Piece
-import com.thomashuyghues.data.Square
-import com.thomashuyghues.data.file
-import com.thomashuyghues.data.inBounds
-import com.thomashuyghues.data.rank
-import com.thomashuyghues.data.squareOf
+package com.thomashuyghues.data
 
 fun Piece.pawnMoves(from: Square, board: Board): List<Square> {
     val moves = mutableListOf<Square>()

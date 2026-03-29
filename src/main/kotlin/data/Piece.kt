@@ -1,18 +1,7 @@
 package com.thomashuyghues.data
 
-import com.thomashuyghues.data.moves.bishopMoves
-import com.thomashuyghues.data.moves.kingMoves
-import com.thomashuyghues.data.moves.knightMoves
-import com.thomashuyghues.data.moves.pawnMoves
-import com.thomashuyghues.data.moves.queenMoves
-import com.thomashuyghues.data.moves.rookMoves
-
 enum class Color {
     WHITE, BLACK
-}
-
-enum class PieceType {
-    KING, QUEEN, ROOK, BISHOP, KNIGHT, PAWN
 }
 
 data class Piece(
